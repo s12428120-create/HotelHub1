@@ -1,0 +1,18 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse
+.project
+.classpath
+.settings/
+
+# Compiled Java files
+out/
+bin/
+*.class
+
+# Maven and Gradle
+target/
+build/
+.gradle/
