@@ -6,7 +6,12 @@ import hotelhub.repository.RoomRepository;
 import hotelhub.repository.memory.InMemoryRoomRepository;
 
 import java.nio.file.Path;
+import hotelhub.model.value.DateRange;
+import hotelhub.model.value.BookingId;
+import hotelhub.exception.InvalidDateRangeException;
 
+import java.time.LocalDate;
+import java.time.YearMonth;
 public class Main {
 
     public static void main(String[] args) {
@@ -21,8 +26,7 @@ public class Main {
         RoomRepository roomRepository =
                 new InMemoryRoomRepository();
 
-        RoomLoader loader =
-                new RoomLoader(registry, roomRepository);
+        RoomLoader loader = new RoomLoader(registry, roomRepository);
 
         int count = loader.load(Path.of("rooms.txt"));
 
@@ -31,11 +35,58 @@ public class Main {
         for (Room room : roomRepository.findAll()) {
 
             System.out.println(
-                    room.number() + " " +
-                            room.typeCode() + " " +
-                            room.status() + " " +
-                            room.roomCharge(1)
+                    room.number() + " " + room.typeCode() + " " + room.status() + " " + room.roomCharge(1)
             );
         }
+        System.out.println("\n--- DateRange Test ---");
+
+        DateRange d1 = DateRange.of(LocalDate.of(2026, 12, 10),
+                LocalDate.of(2026, 12, 15)
+        );
+
+        DateRange d2 = DateRange.of(
+                LocalDate.of(2026, 12, 13),
+                LocalDate.of(2026, 12, 18)
+        );
+
+        DateRange d3 = DateRange.of(LocalDate.of(2026, 12, 15),
+                LocalDate.of(2026, 12, 20)
+        );
+
+        System.out.println("Nights: " + d1.nights());
+
+        System.out.println("Overlap: " + d1.overlaps(d2));
+
+        System.out.println("Adjacent: " + d1.overlaps(d3));
+
+        System.out.println("Starts on 10: " + d1.startsOn(LocalDate.of(2026, 12, 10)));
+
+        DateRange d4 = DateRange.of(
+                LocalDate.of(2026, 12, 28),
+                LocalDate.of(2027, 1, 4)
+        );
+
+        System.out.println("December nights: " + d4.nightsIn(YearMonth.of(2026, 12)));
+
+        System.out.println("January nights: " + d4.nightsIn(YearMonth.of(2027, 1)));
+
+        try {
+
+            DateRange.of(
+                    LocalDate.of(2026, 12, 15),
+                    LocalDate.of(2026, 12, 10)
+            );
+
+        } catch (InvalidDateRangeException e) {
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("\n--- BookingId Test ---");
+
+        BookingId id1 = BookingId.of(1);
+        BookingId id2 = BookingId.of(1);
+
+        System.out.println(id1);
+        System.out.println(id1.equals(id2));
     }
 }
