@@ -1,4 +1,4 @@
-package hotelhub.room;
+package hotelhub.model.room;
 
 public enum RoomStatus {
     AVAILABLE,
