@@ -12,6 +12,13 @@ import hotelhub.exception.InvalidDateRangeException;
 
 import java.time.LocalDate;
 import java.time.YearMonth;
+import hotelhub.pricing.*;
+import hotelhub.model.value.Money;
+import hotelhub.model.value.DateRange;
+import hotelhub.model.guest.MembershipLevel;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
 public class Main {
 
     public static void main(String[] args) {
@@ -88,5 +95,36 @@ public class Main {
 
         System.out.println(id1);
         System.out.println(id1.equals(id2));
+        System.out.println("\n--- Pricing Strategy Test ---");
+
+        DateRange stay = DateRange.of(
+                LocalDate.of(2026, 7, 10),
+                LocalDate.of(2026, 7, 17)
+        );
+
+        PricingContext context = new PricingContext(
+                stay,
+                MembershipLevel.GOLD
+        );
+
+        Money subtotal = Money.of(new BigDecimal("350.00"));
+
+        PricingPolicy policy = new StandardPricingPolicy();
+
+        System.out.println(policy.name());
+
+        System.out.println(
+                policy.applyAdjustments(subtotal, context)
+                        .roundedHalfUp()
+        );
+
+        policy = new RamadanOfferPolicy();
+
+        System.out.println(policy.name());
+
+        System.out.println(
+                policy.applyAdjustments(subtotal, context)
+                        .roundedHalfUp()
+        );
     }
 }
