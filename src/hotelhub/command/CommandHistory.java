@@ -1,7 +1,9 @@
+
 package hotelhub.command;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.Objects;
 
 public class CommandHistory {
 
@@ -12,6 +14,8 @@ public class CommandHistory {
             new ArrayDeque<>();
 
     public void execute(Command command) {
+
+        Objects.requireNonNull(command);
 
         command.execute();
 
@@ -26,9 +30,11 @@ public class CommandHistory {
             return;
         }
 
-        Command command = undoStack.pop();
+        Command command = undoStack.peek();
 
         command.undo();
+
+        undoStack.pop();
 
         redoStack.push(command);
     }
