@@ -9,7 +9,16 @@ import java.nio.file.Path;
 import hotelhub.model.value.DateRange;
 import hotelhub.model.value.BookingId;
 import hotelhub.exception.InvalidDateRangeException;
-
+import hotelhub.repository.GuestRepository;
+import hotelhub.repository.memory.InMemoryGuestRepository;
+import hotelhub.service.GuestService;
+import hotelhub.model.guest.Guest;
+import hotelhub.model.guest.MembershipLevel;
+import hotelhub.model.value.Email;
+import hotelhub.model.value.PhoneNumber;
+import hotelhub.exception.EntityNotFoundException;
+import hotelhub.exception.InvalidGuestDataException;
+import java.util.Optional;
 import java.time.LocalDate;
 import java.time.YearMonth;
 import hotelhub.pricing.*;
@@ -151,5 +160,50 @@ public class Main {
         System.out.println("Gold refund: " +
                 refundPolicy.refundFor(
                         paid, 1, MembershipLevel.GOLD));
+        System.out.println("\n--- Guest Service Test ---");
+
+        GuestRepository guestRepository =
+                new InMemoryGuestRepository();
+
+        GuestService guestService =
+                new GuestService(guestRepository);
+
+        Guest guest = guestService.register(
+                "Ahmad",
+                Email.of("ahmad@gmail.com"),
+                Optional.of(PhoneNumber.of("0591234567")),
+                MembershipLevel.GOLD
+        );
+
+        System.out.println("Registered: " + guest.name());
+
+        Guest foundGuest = guestService.find(
+                Email.of("ahmad@gmail.com")
+        );
+
+        System.out.println("Found: " + foundGuest.name());
+
+        System.out.println("Membership: " +
+                foundGuest.membership());
+
+        System.out.println("Total guests: " +
+                guestRepository.findAll().size());
+
+        try {
+            guestService.find(Email.of("unknown@gmail.com"));
+        } catch (EntityNotFoundException e) {
+            System.out.println(e.getMessage());
+        }
+
+        try {
+            guestService.register(
+                    "Ahmad",
+                    Email.of("ahmad@gmail.com"),
+                    Optional.empty(),
+                    MembershipLevel.GOLD
+            );
+        } catch (InvalidGuestDataException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }
