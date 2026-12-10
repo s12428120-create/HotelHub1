@@ -16,7 +16,11 @@ import hotelhub.pricing.*;
 import hotelhub.model.value.Money;
 import hotelhub.model.value.DateRange;
 import hotelhub.model.guest.MembershipLevel;
-
+import hotelhub.pricing.RefundPolicy;
+import hotelhub.pricing.TieredRefundPolicy;
+import hotelhub.model.guest.MembershipLevel;
+import hotelhub.model.value.Money;
+import java.math.BigDecimal;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 public class Main {
@@ -126,5 +130,26 @@ public class Main {
                 policy.applyAdjustments(subtotal, context)
                         .roundedHalfUp()
         );
+        System.out.println("\n--- Refund Strategy Test ---");
+
+        RefundPolicy refundPolicy = new TieredRefundPolicy(7, 2);
+
+        Money paid = Money.of(new BigDecimal("174.00"));
+
+        System.out.println("Full refund: " +
+                refundPolicy.refundFor(
+                        paid, 7, MembershipLevel.REGULAR));
+
+        System.out.println("Partial refund: " +
+                refundPolicy.refundFor(
+                        paid, 4, MembershipLevel.REGULAR));
+
+        System.out.println("No refund: " +
+                refundPolicy.refundFor(
+                        paid, 1, MembershipLevel.REGULAR));
+
+        System.out.println("Gold refund: " +
+                refundPolicy.refundFor(
+                        paid, 1, MembershipLevel.GOLD));
     }
 }
