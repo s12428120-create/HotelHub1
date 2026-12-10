@@ -2,7 +2,6 @@ package hotelhub.notification;
 
 import hotelhub.event.BookingEvent;
 import hotelhub.event.BookingObserver;
-import hotelhub.model.value.PhoneNumber;
 
 public class SmsNotificationObserver implements BookingObserver {
 

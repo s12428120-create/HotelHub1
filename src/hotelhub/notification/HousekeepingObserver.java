@@ -3,7 +3,6 @@ package hotelhub.notification;
 import hotelhub.event.BookingEvent;
 import hotelhub.event.BookingEventType;
 import hotelhub.event.BookingObserver;
-import hotelhub.model.booking.Booking;
 import hotelhub.service.HousekeepingService;
 
 import java.util.EnumMap;
@@ -19,7 +18,8 @@ public class HousekeepingObserver implements BookingObserver {
 
     public HousekeepingObserver(HousekeepingService housekeepingService) {
 
-        this.housekeepingService = housekeepingService;
+        this.housekeepingService =
+                java.util.Objects.requireNonNull(housekeepingService);
 
         actions.put(
                 BookingEventType.CHECKED_OUT,

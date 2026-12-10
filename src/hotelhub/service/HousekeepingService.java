@@ -1,5 +1,7 @@
+
 package hotelhub.service;
 
+import hotelhub.exception.EntityNotFoundException;
 import hotelhub.model.booking.Booking;
 import hotelhub.model.housekeeping.HousekeepingTask;
 import hotelhub.model.room.Room;
@@ -54,8 +56,9 @@ public class HousekeepingService {
         HousekeepingTask task = taskRepository
                 .findOpenByRoom(roomNumber)
                 .orElseThrow(() ->
-                        new IllegalArgumentException(
-                                "No open housekeeping task for room: " + roomNumber
+                        new EntityNotFoundException(
+                                "No open housekeeping task for room: "
+                                        + roomNumber
                         )
                 );
 
