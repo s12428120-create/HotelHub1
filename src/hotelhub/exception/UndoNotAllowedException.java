@@ -1,6 +1,7 @@
 package hotelhub.exception;
 
-public class UndoNotAllowedException extends HotelHubException {
+public class UndoNotAllowedException
+        extends HotelHubException {
 
     private final String reason;
 
